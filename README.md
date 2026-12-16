@@ -10,7 +10,6 @@ Live at: https://rubyweibingqiao.github.io/a-bet-made-on-beauty/ (GitHub Pages)
 | --- | --- |
 | `index.html` | The whole page: copy, styles and the form |
 | `thanks.html` | Fallback thank-you page (shown only if JavaScript is off) |
-| `ruby.jpg` | Portrait next to the quote |
 | `og.jpg` | Preview image shown when the link is shared |
 | `favicon.png` | Browser tab icon |
 | `google-apps-script/Code.gs` | The script inside the Submissions Google Sheet that receives each submission |
