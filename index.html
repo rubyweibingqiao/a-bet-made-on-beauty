@@ -7,13 +7,13 @@
 <meta name="description" content="Founders, scientists, artists and investors building something more beautiful: submit yourself, or someone you admire, for a feature in A Bet Made on Beauty by Ruby Wei.">
 <meta property="og:title" content="A Bet Made on Beauty · Now accepting features">
 <meta property="og:description" content="For the people betting their lives on something more beautiful. Submit yourself, or someone you admire.">
-<meta property="og:image" content="https://a-bet-made-on-beauty.netlify.app/og.jpg">
-<meta property="og:url" content="https://a-bet-made-on-beauty.netlify.app/">
+<meta property="og:image" content="https://rubyweibingqiao.github.io/a-bet-made-on-beauty/og.jpg">
+<meta property="og:url" content="https://rubyweibingqiao.github.io/a-bet-made-on-beauty/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F1EC">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -225,7 +225,7 @@
         </ol>
       </div>
       <figure class="quote">
-        <img src="/ruby.jpg" alt="Ruby Wei" width="615" height="923" loading="lazy">
+        <img src="ruby.jpg" alt="Ruby Wei" width="615" height="923" loading="lazy">
         <div>
           <blockquote>All I'd need is 30 mins to figure out where to insert my POV / story (my goal is to bring this out with as much gravitas to your story as possible), and any edits you'd want to make on my initial draft. Nothing will be published without your final approval.</blockquote>
           <cite>Ruby Wei · Writer, The Wei I See It</cite>
@@ -264,8 +264,8 @@
           <p>Short answers are perfect. We'll go deeper in conversation.</p>
         </div>
 
-        <form name="bet-submission" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" id="betform" novalidate>
-          <input type="hidden" name="subject" value="A Bet Made on Beauty · new submission (%{submissionId})">
+        <form name="bet-submission" method="POST" action="https://script.google.com/macros/s/AKfycbyecGdXpvz1maU94qToAsVXe-nF-qMVBI3JwNwHIJclERRDEl98sbKtkaRr65hROuC8sw/exec" id="betform" novalidate>
+          <input type="hidden" name="_redirect" value="1">
           <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
           <div class="seg" role="radiogroup" aria-label="Who are you submitting?">
@@ -389,8 +389,10 @@
       err.style.display='block'; bad.focus(); return;
     }
     btn.disabled=true; btn.textContent='Sending…';
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
-      .then(function(r){ if(!r.ok) throw new Error(r.status);
+    var data=new FormData(form); data.delete('_redirect');
+    fetch(form.action,{method:'POST',body:new URLSearchParams(data)})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(res){ if(!res||!res.ok) throw new Error('rejected');
         var nom=box.classList.contains('is-nom');
         if(nom) document.getElementById('done-msg').textContent='Thank you for pointing me toward them. I read every nomination personally, and if it’s a fit, I’ll reach out.';
         box.classList.add('sent'); document.getElementById('apply').scrollIntoView({behavior:'smooth'});
