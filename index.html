@@ -81,12 +81,11 @@
   .aside{margin-top:22px;color:var(--ink2)}
   .aside a{color:var(--red);text-underline-offset:3px}
 
-  /* process + quote */
+  /* process */
   .steps{list-style:none;counter-reset:s;margin:0;padding:0}
   .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-bottom:1px solid var(--rule)}
   .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--sans);font-size:13px;letter-spacing:.14em;color:var(--red);padding-top:4px}
   .steps li:first-child{border-top:1px solid var(--ink)}
-  @media (max-width:720px){.quote{grid-template-columns:1fr;padding:28px}.quote img{max-width:200px}}
 
   /* past features */
   .issues{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:1px solid var(--ink)}
