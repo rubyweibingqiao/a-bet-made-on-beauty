@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Bet Made on Beauty · Submit for a feature · The Wei I See It</title>
+<meta name="description" content="Founders, scientists, artists and investors building something more beautiful: submit yourself, or someone you admire, for a feature in A Bet Made on Beauty by Ruby Wei.">
+<meta property="og:title" content="A Bet Made on Beauty · Now accepting features">
+<meta property="og:description" content="For the people betting their lives on something more beautiful. Submit yourself, or someone you admire.">
+<meta property="og:image" content="https://a-bet-made-on-beauty.netlify.app/og.jpg">
+<meta property="og:url" content="https://a-bet-made-on-beauty.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4F1EC; --paper:#FAF8F4; --ink:#1E1A17; --ink2:#363737; --muted:#6F6862;
+    --red:#B0132B; --red-dark:#8E0F22; --rule:rgba(30,26,23,.14);
+    --serif:"Cardo", "Cormorant Garamond", Georgia, serif;
+    --body:"Lora", Georgia, serif;
+    --sans:"SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--red);color:var(--cream)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:10;background:rgba(244,241,236,.88);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--rule)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mark{font-family:var(--serif);color:var(--red);text-decoration:none;font-size:21px;letter-spacing:.08em;line-height:1}
+  .mark small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.34em;color:var(--red);margin-top:4px;opacity:.85}
+  .bar nav a{font-family:var(--sans);font-size:14px;text-decoration:none;color:var(--ink2);margin-left:26px}
+  .bar nav a:hover{color:var(--red)}
+  .bar nav .pill{background:var(--red);color:var(--cream);padding:9px 16px;border-radius:999px}
+  .bar nav .pill:hover{background:var(--red-dark);color:var(--cream)}
+  @media (max-width:640px){.bar nav .read{display:none}}
+
+  /* hero */
+  .hero{text-align:center;padding:96px 0 84px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10.5vw,128px);line-height:.98;letter-spacing:-.01em;margin:26px 0 0}
+  .hero h1 em{color:var(--red)}
+  .hero .rule{width:64px;height:2px;background:var(--red);margin:34px auto 30px;border:0}
+  .dek{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,29px);line-height:1.35;color:#4A443F;max-width:720px;margin:0 auto}
+  .lede{max-width:600px;margin:28px auto 0;color:var(--ink2)}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:40px;background:var(--red);color:var(--cream);text-decoration:none;font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:.02em;padding:17px 30px;border-radius:999px;transition:background .2s, transform .2s}
+  .cta:hover{background:var(--red-dark);transform:translateY(-1px)}
+  .cta-note{display:block;margin-top:14px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+
+  section{border-top:1px solid var(--rule)}
+  .sec{padding:84px 0}
+  .sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,52px);line-height:1.08;margin:14px 0 0}
+  .sec h2 em{color:var(--red)}
+
+  /* three questions */
+  .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--ink)}
+  .q{padding:28px 28px 8px 0}
+  .q + .q{padding-left:28px;border-left:1px solid var(--rule)}
+  .q .n{font-family:var(--sans);font-size:13px;letter-spacing:.18em;color:var(--red)}
+  .q h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,34px);line-height:1.15;margin:12px 0 10px}
+  .q p{margin:0;color:var(--muted);font-size:16px}
+  @media (max-width:760px){.qs{grid-template-columns:1fr}.q,.q+.q{padding:24px 0;border-left:0;border-bottom:1px solid var(--rule)}}
+
+  /* who */
+  .split{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+  @media (max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
+  .terr{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .terr li{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .terr b{font-family:var(--serif);font-weight:400;font-style:italic;font-size:26px;color:var(--red);line-height:1.2}
+  .terr span{color:var(--ink2)}
+  @media (max-width:520px){.terr li{grid-template-columns:1fr;gap:4px}}
+  .aside{margin-top:22px;color:var(--ink2)}
+  .aside a{color:var(--red);text-underline-offset:3px}
+
+  /* process + quote */
+  .steps{list-style:none;counter-reset:s;margin:0;padding:0}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--sans);font-size:13px;letter-spacing:.14em;color:var(--red);padding-top:4px}
+  .steps li:first-child{border-top:1px solid var(--ink)}
+  .quote{display:grid;grid-template-columns:210px 1fr;gap:36px;align-items:center;margin-top:64px;padding:40px;background:var(--paper);border:1px solid var(--rule)}
+  .quote img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;display:block}
+  .quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.4;color:var(--ink)}
+  .quote blockquote::before{content:"“";display:block;font-size:72px;line-height:.6;color:var(--red);margin-bottom:10px}
+  .quote cite{display:block;margin-top:20px;font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:720px){.quote{grid-template-columns:1fr;padding:28px}.quote img{max-width:200px}}
+
+  /* past features */
+  .issues{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:1px solid var(--ink)}
+  .issue{display:block;padding:26px 28px 26px 0;text-decoration:none}
+  .issue + .issue{padding-left:28px;border-left:1px solid var(--rule)}
+  .issue .n{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+  .issue h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:10px 0 6px}
+  .issue p{margin:0;color:var(--muted);font-size:16px}
+  .issue .go{display:inline-block;margin-top:14px;font-family:var(--sans);font-size:14px;color:var(--ink2);border-bottom:1px solid currentColor}
+  a.issue:hover h3{color:var(--red)}
+  @media (max-width:760px){.issues{grid-template-columns:1fr}.issue,.issue+.issue{padding:22px 0;border-left:0;border-bottom:1px solid var(--rule)}}
+
+  /* form */
+  #apply{background:var(--paper)}
+  .form-wrap{max-width:720px;margin:0 auto}
+  .form-head{text-align:center;margin-bottom:44px}
+  .form-head p{color:var(--ink2);margin:16px auto 0;max-width:520px}
+  .seg{display:flex;justify-content:center;gap:8px;margin:0 0 36px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;font-family:var(--sans);font-size:15px;padding:10px 18px;border:1px solid rgba(30,26,23,.35);border-radius:999px;cursor:pointer;transition:all .15s;user-select:none;background:transparent}
+  .chip span:hover{border-color:var(--ink)}
+  .chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .chip input:focus-visible + span{outline:2px solid var(--red);outline-offset:2px}
+  .seg .chip input:checked + span{background:var(--red);border-color:var(--red)}
+  .field{margin:0 0 30px}
+  .field label, .field .lab{display:block;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--ink2);margin-bottom:6px}
+  .field .opt{color:var(--muted);font-weight:400;letter-spacing:0}
+  .field .q-lab{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:0;color:var(--ink);margin-bottom:4px}
+  .field .q-lab i{font-style:normal;color:var(--red);font-family:var(--sans);font-size:12px;letter-spacing:.16em;margin-right:10px;vertical-align:4px}
+  .field .help{font-size:15px;color:var(--muted);margin:0 0 6px}
+  input[type=text],input[type=email],input[type=url],textarea{width:100%;font-family:var(--body);font-size:19px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(30,26,23,.3);border-radius:0;padding:10px 0;outline:none;transition:border-color .2s;-webkit-appearance:none}
+  textarea{resize:none;min-height:46px;line-height:1.5;overflow:hidden}
+  input::placeholder,textarea::placeholder{color:#A49C94}
+  input:focus,textarea:focus{border-bottom:2px solid var(--red);padding-bottom:9px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (max-width:600px){.row{grid-template-columns:1fr;gap:0}}
+  .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .nom{display:none;padding:22px 0 0;margin-top:6px;border-top:1px dashed var(--rule)}
+  .is-nom .nom{display:block}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit{display:flex;flex-direction:column;align-items:center;margin-top:44px}
+  .submit button{appearance:none;border:0;cursor:pointer;background:var(--red);color:var(--cream);font-family:var(--sans);font-size:17px;font-weight:500;letter-spacing:.02em;padding:18px 44px;border-radius:999px;transition:background .2s, transform .2s}
+  .submit button:hover{background:var(--red-dark);transform:translateY(-1px)}
+  .submit button[disabled]{opacity:.6;cursor:wait;transform:none}
+  .submit small{margin-top:14px;font-family:var(--sans);font-size:13px;color:var(--muted);text-align:center}
+  .err{display:none;margin-top:14px;font-family:var(--sans);font-size:14px;color:var(--red);text-align:center}
+  .done{display:none;text-align:center;padding:20px 0 10px}
+  .done h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,80px);margin:16px 0 0}
+  .done h2 em{color:var(--red)}
+  .done p{max-width:520px;margin:18px auto 0;color:var(--ink2)}
+  .done .links{margin-top:28px;font-family:var(--sans);font-size:15px}
+  .done .links a{color:var(--red);margin:0 12px;text-underline-offset:3px}
+  .sent .done{display:block}.sent form,.sent .form-head{display:none}
+
+  footer{border-top:1px solid var(--rule);padding:40px 0 56px;text-align:center;font-family:var(--sans);font-size:13px;color:var(--muted)}
+  footer .mark{font-size:18px}
+  footer p{margin:14px 0 0}
+  footer a{color:var(--ink2)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="https://rubywei.substack.com" aria-label="The Wei I See It, home">THE WEI I SEE IT<small>BY RUBY WEI</small></a>
+    <nav>
+      <a class="read" href="https://rubywei.substack.com/archive">Read the series</a>
+      <a class="pill" href="#apply">Submit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="eyebrow">A call for features · The Wei I See It</div>
+    <h1>A Bet Made<br>on <em>Beauty</em></h1>
+    <hr class="rule">
+    <p class="dek">Conversations with the people betting their lives on something more beautiful.</p>
+    <p class="lede">Every founder, scientist, artist and investor I admire is making the same quiet wager: that the world could be more beautiful than it is, and that they are the one to make it so. This series sits with them long enough to understand the bet.</p>
+    <a class="cta" href="#apply">Place your bet <span aria-hidden="true">↓</span></a>
+    <span class="cta-note">About three minutes. Nominations welcome.</span>
+  </div>
+
+  <section>
+    <div class="sec wrap reveal">
+      <div class="eyebrow">The idea</div>
+      <h2>Every feature asks <em>three questions.</em></h2>
+      <div class="qs">
+        <div class="q"><div class="n">01</div><h3>What are you building?</h3><p>The thing itself, in plain words. The work you'd want a stranger to understand.</p></div>
+        <div class="q"><div class="n">02</div><h3>What makes it hard?</h3><p>The science, the money, the doubt. The part most people never ask about.</p></div>
+        <div class="q"><div class="n">03</div><h3>What changes if you win?</h3><p>For your field, for the rest of us. The world on the other side of the bet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec wrap reveal">
+      <div class="split">
+        <div>
+          <div class="eyebrow">Who should submit</div>
+          <h2>Beauty, <em>in every sense.</em></h2>
+          <p class="aside">Founders, scientists, artists and investors, at any stage. What matters is conviction, not size.</p>
+          <p class="aside">Know someone who belongs here? <a href="#apply" data-nominate>Nominate them.</a></p>
+        </div>
+        <ul class="terr">
+          <li><b>The skin</b><span>Skincare, cosmetic science, ingredients, and the rituals worth keeping.</span></li>
+          <li><b>The body</b><span>Health, wellness, med tech, and longevity. Care that changes how we live.</span></li>
+          <li><b>The planet</b><span>Climate, materials, and the systems that make everything else possible.</span></li>
+          <li><b>The craft</b><span>Artists and makers whose work changes how we see.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec wrap reveal">
+      <div class="split">
+        <div>
+          <div class="eyebrow">How it works</div>
+          <h2>Your story, <em>told with gravitas.</em></h2>
+        </div>
+        <ol class="steps">
+          <li>You submit here. I read every one personally.</li>
+          <li>If it's a fit, I reach out for a 30-minute conversation.</li>
+          <li>I write the draft and send it to you to edit.</li>
+          <li>It publishes on The Wei I See It, only once you've approved it.</li>
+        </ol>
+      </div>
+      <figure class="quote">
+        <img src="/ruby.jpg" alt="Ruby Wei" width="615" height="923" loading="lazy">
+        <div>
+          <blockquote>All I'd need is 30 mins to figure out where to insert my POV / story (my goal is to bring this out with as much gravitas to your story as possible), and any edits you'd want to make on my initial draft. Nothing will be published without your final approval.</blockquote>
+          <cite>Ruby Wei · Writer, The Wei I See It</cite>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec wrap reveal">
+      <div class="eyebrow">The series so far</div>
+      <h2>Bets <em>already placed.</em></h2>
+      <div class="issues">
+        <a class="issue" href="https://rubywei.substack.com/p/a-bet-made-on-beauty-1-nathan-paumier">
+          <div class="n">Issue 01</div>
+          <h3>Nathan Paumier, Solio Bio</h3>
+          <p>Can we copy nature's sunscreen without taking from nature?</p>
+          <span class="go">Read the feature</span>
+        </a>
+        <a class="issue" href="https://rubywei.substack.com/p/a-bet-made-on-beauty-2-miguel-rodriguez">
+          <div class="n">Issue 02</div>
+          <h3>Miguel Rodríguez Amaro, Kosmētikos Agora</h3>
+          <p>The brands I cannot help but be attracted to have the same qualities as Magnetic People do.</p>
+          <span class="go">Read the feature</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="sec wrap">
+      <div class="form-wrap" id="formbox">
+        <div class="form-head">
+          <div class="eyebrow">Submit for a feature</div>
+          <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.5vw,64px);line-height:1.05;margin:14px 0 0">Place your <em style="color:var(--red)">bet.</em></h2>
+          <p>Short answers are perfect. We'll go deeper in conversation.</p>
+        </div>
+
+        <form name="bet-submission" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" id="betform" novalidate>
+          <input type="hidden" name="subject" value="A Bet Made on Beauty · new submission (%{submissionId})">
+          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="seg" role="radiogroup" aria-label="Who are you submitting?">
+            <label class="chip"><input type="radio" name="submitting_for" value="Myself" checked><span>I'm submitting myself</span></label>
+            <label class="chip"><input type="radio" name="submitting_for" value="Someone I admire"><span>I'm nominating someone</span></label>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="name" data-self="Your name" data-nom="Their name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email" data-self="Your email" data-nom="Their email &lt;span class='opt'&gt;(if you have it)&lt;/span&gt;">Your email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="link" data-self="Where can I see your work?" data-nom="Where can I see their work?">Where can I see your work?</label>
+            <input type="text" id="link" name="link" placeholder="Company site, LinkedIn, or portfolio" inputmode="url" autocomplete="url" required>
+          </div>
+
+          <div class="field">
+            <span class="lab" data-self="You are a" data-nom="They are a">You are a</span>
+            <div class="roles" role="radiogroup">
+              <label class="chip"><input type="radio" name="role" value="Founder"><span>Founder</span></label>
+              <label class="chip"><input type="radio" name="role" value="Scientist"><span>Scientist</span></label>
+              <label class="chip"><input type="radio" name="role" value="Artist"><span>Artist</span></label>
+              <label class="chip"><input type="radio" name="role" value="Investor"><span>Investor</span></label>
+              <label class="chip"><input type="radio" name="role" value="Other"><span>Something else</span></label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:44px">
+            <label for="building" class="q-lab"><i>01</i>What are you building?</label>
+            <p class="help" data-self="One or two sentences is plenty." data-nom="What are they building, in a sentence or two?">One or two sentences is plenty.</p>
+            <textarea id="building" name="building" rows="1" required></textarea>
+          </div>
+          <div class="field">
+            <label for="hard" class="q-lab"><i>02</i>What makes it hard?</label>
+            <p class="help">Optional, but it's where the best stories live.</p>
+            <textarea id="hard" name="hard" rows="1"></textarea>
+          </div>
+          <div class="field">
+            <label for="win" class="q-lab"><i>03</i>What changes if you win?</label>
+            <p class="help">Optional.</p>
+            <textarea id="win" name="win" rows="1"></textarea>
+          </div>
+
+          <div class="nom">
+            <div class="row">
+              <div class="field">
+                <label for="nominator_name">Your name <span class="opt">(optional)</span></label>
+                <input type="text" id="nominator_name" name="nominator_name" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="nominator_email">Your email</label>
+                <input type="email" id="nominator_email" name="nominator_email" autocomplete="email">
+              </div>
+            </div>
+          </div>
+
+          <div class="submit">
+            <button type="submit" id="go">Place my bet</button>
+            <small>Nothing is ever published without your final approval.</small>
+            <div class="err" id="err" role="alert"></div>
+          </div>
+        </form>
+
+        <div class="done" aria-live="polite">
+          <div class="eyebrow">Received</div>
+          <h2>Thank <em>you.</em></h2>
+          <p id="done-msg">I read every submission personally. If it's a fit, you'll hear from me directly.</p>
+          <div class="links">
+            <a href="https://rubywei.substack.com/archive">Read the series</a>
+            <a href="https://rubywei.substack.com/subscribe">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="mark" href="https://rubywei.substack.com" style="text-decoration:none">THE WEI I SEE IT</a>
+  <p>Essays and interviews on beauty, wellness, health and climate, told through the lens of literature.</p>
+  <p><a href="https://rubywei.substack.com">rubywei.substack.com</a></p>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('betform'), box=document.getElementById('formbox');
+  var btn=document.getElementById('go'), err=document.getElementById('err');
+
+  // auto-growing answers
+  document.querySelectorAll('textarea').forEach(function(t){
+    var fit=function(){t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+    t.addEventListener('input',fit); fit();
+  });
+
+  // self vs nomination: relabel the same fields instead of showing a second form
+  function mode(){
+    var nom=form.querySelector('input[name=submitting_for]:checked').value!=='Myself';
+    box.classList.toggle('is-nom',nom);
+    form.querySelectorAll('[data-self]').forEach(function(el){el.innerHTML=nom?el.getAttribute('data-nom'):el.getAttribute('data-self')});
+    document.getElementById('email').required=!nom;
+    document.getElementById('nominator_email').required=nom;
+    btn.textContent=nom?'Send my nomination':'Place my bet';
+  }
+  form.querySelectorAll('input[name=submitting_for]').forEach(function(r){r.addEventListener('change',mode)});
+  document.querySelectorAll('[data-nominate]').forEach(function(a){a.addEventListener('click',function(){
+    form.querySelector('input[value="Someone I admire"]').checked=true; mode();
+  })});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.style.display='none';
+    var bad=Array.prototype.find.call(form.querySelectorAll('[required]'),function(el){return !el.value.trim()||(el.type==='email'&&!el.checkValidity())});
+    if(bad){
+      err.textContent=bad.type==='email'&&bad.value?'That email doesn’t look quite right.':'Just a few more details: '+(bad.labels&&bad.labels[0]?bad.labels[0].textContent.replace(/\(.*\)/,'').trim().toLowerCase():'this field')+'.';
+      err.style.display='block'; bad.focus(); return;
+    }
+    btn.disabled=true; btn.textContent='Sending…';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){ if(!r.ok) throw new Error(r.status);
+        var nom=box.classList.contains('is-nom');
+        if(nom) document.getElementById('done-msg').textContent='Thank you for pointing me toward them. I read every nomination personally, and if it’s a fit, I’ll reach out.';
+        box.classList.add('sent'); document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+      })
+      .catch(function(){ btn.disabled=false; mode(); err.textContent='Something went wrong sending that. Please try again in a moment.'; err.style.display='block'; });
+  });
+
+  // gentle reveal on scroll
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
